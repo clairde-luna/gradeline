@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student study trends</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2025.3.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2025.3.1/core.js"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid #8886; padding: 0.5rem; }
+    td { text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Student study trends</h1>
+  <p>Upload a CSV with these columns: <code>gpa, study_hours, study_days, sleep_hours, qol</code>.
+     Your file stays in your browser.</p>
+  <input type="file" id="file" accept=".csv" disabled>
+  <p id="status" role="status">Loading Python. The first visit can take a little while.</p>
+  <section id="results" hidden>
+    <h2>Correlation table</h2>
+    <p>Values near 1 rise together, values near -1 move in opposite directions, and values near 0 show little linear link.</p>
+    <div class="scroll" id="matrix"></div>
+    <h2>Relationships, strongest first</h2>
+    <ul id="pairs"></ul>
+    <p>Correlation does not show that one thing causes another.</p>
+  </section>
+  <script type="py" src="./app.py" config='{"packages": ["pandas"]}'></script>
+</body>
+</html>
